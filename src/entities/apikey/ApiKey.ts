@@ -55,6 +55,10 @@ export interface ApiKeyRequest extends BaseRequest {
    * Specifies the expiration date of the API key. If this is set, the key will not be usable after this date.
    */
   expiresAt?: string;
+  /**
+   * Create a key with a higher rate limit. Only admins can set this, and only when the key is created.
+   */
+  highVolume?: boolean;
 }
 
 /**
