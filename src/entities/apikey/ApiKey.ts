@@ -31,6 +31,10 @@ export interface ApiKey extends Base {
    * Specifies the expiration date of the API key. If this is set, the key will not be usable after this date.
    */
   readonly expiresAt?: string;
+  /**
+   * What requests using this key are allowed to do. `write` (the default) gives the access of the Enhet or Bruker the key is associated with. `public` gives the same access as a request without authentication. Can only be set when the key is created.
+   */
+  readonly access?: 'write' | 'public';
 }
 
 /**
@@ -55,6 +59,10 @@ export interface ApiKeyRequest extends BaseRequest {
    * Specifies the expiration date of the API key. If this is set, the key will not be usable after this date.
    */
   expiresAt?: string;
+  /**
+   * What requests using this key are allowed to do. `write` (the default) gives the access of the Enhet or Bruker the key is associated with. `public` gives the same access as a request without authentication. Can only be set when the key is created.
+   */
+  access?: 'write' | 'public';
   /**
    * Create a key with a higher rate limit. Only admins can set this, and only when the key is created.
    */
