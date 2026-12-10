@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.0](https://github.com/felleslosninger/einnsyn-sdk-typescript/compare/einnsyn-sdk-v1.8.0...einnsyn-sdk-v1.9.0) (2026-12-10)
+
+
+### Features
+
+* **codegen:** sync einnsyn-api-spec [#79](https://github.com/felleslosninger/einnsyn-sdk-typescript/issues/79) ([88307da](https://github.com/felleslosninger/einnsyn-sdk-typescript/commit/88307dab526b6e9dbca3bca8da66287651ff0243))
+* **codegen:** sync einnsyn-api-spec [#79](https://github.com/felleslosninger/einnsyn-sdk-typescript/issues/79) ([48699ea](https://github.com/felleslosninger/einnsyn-sdk-typescript/commit/48699ea70167a7637babeea0c160b93d07b62c62))
+
 ## [1.8.0](https://github.com/felleslosninger/einnsyn-sdk-typescript/compare/einnsyn-sdk-v1.7.0...einnsyn-sdk-v1.8.0) (2026-12-01)
 
 
