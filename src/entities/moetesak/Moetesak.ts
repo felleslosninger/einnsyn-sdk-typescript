@@ -3,6 +3,10 @@
 
 import type { PaginatedList } from '../../common/responses/PaginatedList';
 import type { Enhet } from '../enhet/Enhet';
+import type {
+  Journalpost,
+  JournalpostRequest,
+} from '../journalpost/Journalpost';
 import type { Moetemappe, MoetemappeRequest } from '../moetemappe/Moetemappe';
 import type {
   Moetesaksbeskrivelse,
@@ -73,7 +77,12 @@ export interface Moetesak extends Registrering {
    */
   readonly legacyMoetesakstype?: string;
   /**
-   * Legacy field for a reference to another meeting case.
+   * The Journalpost this meeting case refers to, typically its saksframlegg.
+   */
+  readonly journalpost?: Journalpost | string;
+  /**
+   * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+   * journalpost is set.
    */
   readonly legacyReferanseTilMoetesak?: string;
 }
@@ -133,7 +142,12 @@ export interface MoetesakRequest extends RegistreringRequest {
    */
   legacyMoetesakstype?: string;
   /**
-   * Legacy field for a reference to another meeting case.
+   * The Journalpost this meeting case refers to, typically its saksframlegg.
+   */
+  journalpost?: JournalpostRequest | string;
+  /**
+   * Legacy field for the IRI of the Journalpost this meeting case refers to. Ignored when
+   * journalpost is set.
    */
   legacyReferanseTilMoetesak?: string;
 }
