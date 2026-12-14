@@ -4,6 +4,7 @@
 import type { PaginatedList } from '../../common/responses/PaginatedList';
 import type { Enhet, EnhetRequest } from '../enhet/Enhet';
 import type { Innsynskrav } from '../innsynskrav/Innsynskrav';
+import type { Moetesak } from '../moetesak/Moetesak';
 import type {
   Registrering,
   RegistreringRequest,
@@ -77,6 +78,10 @@ export interface Journalpost extends Registrering {
    * The authenticated user's own requests for access to this record. Only set for logged-in users.
    */
   readonly innsynskrav?: Array<Innsynskrav | string>;
+  /**
+   * Meeting cases that refer to this record, typically as their saksframlegg.
+   */
+  readonly moetesak?: Array<Moetesak | string>;
 }
 
 /**
