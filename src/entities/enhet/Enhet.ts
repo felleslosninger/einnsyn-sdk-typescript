@@ -32,7 +32,7 @@ export interface Enhet extends Base {
   /**
    * The 9-digit organization number from the Brønnøysund Register Centre. Only admins can change it after creation.
    */
-  readonly orgnummer: string;
+  readonly orgnummer?: string;
   /**
    * An internal code or identifier for the unit.
    */
@@ -50,9 +50,9 @@ export interface Enhet extends Base {
    */
   readonly kontaktpunktTelefon?: string;
   /**
-   * The dedicated email address for receiving Freedom of Information (FOI) requests.
+   * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for Enhets acting as a Journalenhet (the one publishing data).
    */
-  readonly innsynskravEpost: string;
+  readonly innsynskravEpost?: string;
   /**
    * The type of the organizational unit. Only admins can create top nodes, that is `DUMMYENHET` units whose ancestors are all `DUMMYENHET`.
    */
@@ -146,7 +146,7 @@ export interface EnhetRequest extends BaseRequest {
   /**
    * The 9-digit organization number from the Brønnøysund Register Centre. Only admins can change it after creation.
    */
-  orgnummer: string;
+  orgnummer?: string;
   /**
    * An internal code or identifier for the unit.
    */
@@ -164,9 +164,9 @@ export interface EnhetRequest extends BaseRequest {
    */
   kontaktpunktTelefon?: string;
   /**
-   * The dedicated email address for receiving Freedom of Information (FOI) requests.
+   * The dedicated email address for receiving Freedom of Information (FOI) requests. Required for Enhets acting as a Journalenhet (the one publishing data).
    */
-  innsynskravEpost: string;
+  innsynskravEpost?: string;
   /**
    * The type of the organizational unit. Only admins can create top nodes, that is `DUMMYENHET` units whose ancestors are all `DUMMYENHET`.
    */
