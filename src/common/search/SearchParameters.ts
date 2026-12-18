@@ -20,11 +20,23 @@ export interface SearchParameters extends FilterParameters {
    */
   sortOrder?: 'asc' | 'desc';
   /**
-   * A cursor for use in pagination. This is a list of size two, the value of the sortBy property and the unique id.
+   * Starts the page immediately after the cursor.
+   *
+   * Use the two cursor values from the `next` link. The first is the result's
+   * value for the field selected by `sortBy`. The second is the result's unique ID.
+   *
+   * You can also pass a single result ID or slug. If it does not identify a
+   * result that matches the search, the API returns `400 Bad Request`.
    */
   startingAfter?: Array<string>;
   /**
-   * A cursor for use in pagination. This is a list of size two, the value of the sortBy property and the unique id.
+   * Ends the page immediately before the cursor.
+   *
+   * Use the two cursor values from the `previous` link. The first is the result's
+   * value for the field selected by `sortBy`. The second is the result's unique ID.
+   *
+   * You can also pass a single result ID or slug. If it does not identify a
+   * result that matches the search, the API returns `400 Bad Request`.
    */
   endingBefore?: Array<string>;
   /**
