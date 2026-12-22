@@ -9,6 +9,14 @@ export class Authenticator {
     _query: string | undefined,
     requestInit: RequestInit,
   ): Promise<RequestInit> {
+    // With a JWT, the API key only identifies the application (e.g. for rate limits)
+    if (this.eInnsynOptions.apiKey) {
+      requestInit.headers = {
+        ...requestInit.headers,
+        'API-KEY': this.eInnsynOptions.apiKey,
+      };
+    }
+
     if (this.eInnsynOptions.actingAs) {
       requestInit.headers = {
         ...requestInit.headers,
