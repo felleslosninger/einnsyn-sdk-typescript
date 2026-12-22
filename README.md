@@ -28,13 +28,13 @@ TypeScript SDK for the eInnsyn API
 Install the package via npm:
 
 ```sh
-npm install https://github.com/felleslosninger/einnsyn-sdk-typescript
+npm install @digdir/einnsyn-sdk
 ```
 
 Import and use it in your TypeScript project:
 
 ```typescript
-import { EInnsynClient } from 'einnsyn-sdk';
+import EInnsynClient from '@digdir/einnsyn-sdk';
 ```
 
 ## Testing
