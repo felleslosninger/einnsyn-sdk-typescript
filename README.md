@@ -12,6 +12,7 @@ TypeScript SDK for the eInnsyn API
   - [Authenticating using JWT](#authenticating-using-jwt)
   - [Authenticating using an eInnsyn username / password](#authenticating-using-an-einnsyn-username--password)
   - [Authenticating using an API key](#authenticating-using-an-api-key)
+  - [Authenticating using an API key and a JWT](#authenticating-using-an-api-key-and-a-jwt)
   - [Fetching content](#fetching-content)
   - [Iterating over paginated lists](#iterating-over-paginated-lists)
   - [Expanding fields](#expanding-fields)
@@ -98,6 +99,17 @@ const authenticatedClient = new EInnsynClient({
 ```typescript
 const authenticatedClient = new EInnsynClient({
   apiKey: 'secret_...',
+});
+```
+
+### Authenticating using an API key and a JWT
+
+A client application, like a front-end acting for its users, can send its own API key along with the user's JWT (or username / password). The API key identifies the application, and gives the rate limits of a high-volume key, while the JWT decides who the caller is. `actingAs` can not be used with this combination.
+
+```typescript
+const authenticatedClient = new EInnsynClient({
+  apiKey: 'secret_hv_...',
+  jwt: '...',
 });
 ```
 

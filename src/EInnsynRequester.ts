@@ -24,12 +24,13 @@ export class EInnsynRequester {
   private authenticator: Authenticator;
 
   constructor(private options: EInnsynOptions) {
-    if (options.apiKey !== undefined) {
-      this.authenticator = new AuthenticatorApiKey(options);
-    } else if (options.username !== undefined) {
+    // An apiKey is sent along with a user's JWT
+    if (options.username !== undefined) {
       this.authenticator = new AuthenticatorBruker(options);
     } else if (options.jwt !== undefined) {
       this.authenticator = new AuthenticatorJWT(options);
+    } else if (options.apiKey !== undefined) {
+      this.authenticator = new AuthenticatorApiKey(options);
     } else {
       // Anonymous authenticator
       this.authenticator = new Authenticator(options);
