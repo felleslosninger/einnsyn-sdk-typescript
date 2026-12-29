@@ -121,6 +121,26 @@ describe('EInnsynRequester request', () => {
     });
   });
 
+  test('sends the API key along with a JWT', async () => {
+    const requester = new EInnsynRequester({
+      baseUrl: 'https://example.com',
+      apiKey: 'secret_hv_123',
+      jwt: 'jwt_123',
+    });
+
+    fetchMock.mockResolvedValueOnce(createJsonResponse({ entity: 'AuthInfo' }));
+
+    await requester.request({
+      path: '/me',
+    });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init?.headers).toMatchObject({
+      'API-KEY': 'secret_hv_123',
+      Authorization: 'BEARER jwt_123',
+    });
+  });
+
   test('wraps fetch errors in a NetworkError with the base URL', async () => {
     const requester = new EInnsynRequester({
       baseUrl: 'https://example.com',
@@ -196,6 +216,7 @@ describe('EInnsynRequester request', () => {
   test('uses the bruker authenticator flow when username and password are configured', async () => {
     const requester = new EInnsynRequester({
       baseUrl: 'https://example.com',
+      apiKey: 'secret_hv_123',
       username: 'user@example.com',
       password: 'supersecret',
     });
@@ -223,6 +244,7 @@ describe('EInnsynRequester request', () => {
       'https://example.com/search',
     );
     expect(fetchMock.mock.calls[1][1]?.headers).toMatchObject({
+      'API-KEY': 'secret_hv_123',
       Authorization: 'BEARER jwt_123',
     });
   });
